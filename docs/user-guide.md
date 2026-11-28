@@ -49,3 +49,29 @@ Start the app (see the Quick start in the README) and open http://127.0.0.1:5000
 **Your next steps.** The obligations that follow from the tier, as a checklist. Each one is linked to the provision that imposes it.
 
 ![The law behind the verdict and the next steps](screenshots/law-and-steps.png)
+## 3. A worked example
+
+The CV summariser demo shows why the clarifying question matters.
+
+**Description:** "We use AI to summarise job applications."
+
+The tool doesn't classify straight away. Recruitment is listed in Annex III, so the system could be high-risk, but that depends on how the summaries are used. It asks:
+
+> How is the summary output used in your hiring process, and who acts on it?
+
+**Answer A:** "A recruiter reads every application in full alongside the summary, and the AI does not rank, score or filter candidates."
+
+Result: **minimal-risk** (medium confidence), citing Annex III(4)(a) and Art 6(3). The system is in a high-risk area, but it only does a preparatory task and doesn't influence the hiring decision, so the Art 6(3) derogation applies. Next steps: make sure staff have enough AI literacy (Art 4), and document why you consider the system not high-risk (Art 6(4)).
+
+**Answer B:** "The system also ranks candidates and only the top ten are reviewed by a recruiter."
+
+Result: **high-risk** (high confidence), citing Art 6(2) and Annex III(4)(a). Ranking decides who the recruiter sees, so it materially affects the outcome and the derogation doesn't apply. Next steps include a risk management system (Art 9), data quality requirements (Art 10), technical documentation (Art 11), logging, transparency to deployers and human oversight.
+
+Same product, one extra sentence, and the result moves two tiers. That's why the tool asks before it answers.
+
+## 4. Limits and when to ask a lawyer
+
+- This is a first-pass triage. Anything marked prohibited or high-risk should be reviewed by a qualified person.
+- The result is only as good as the description. If something important is missing, the tier can be wrong.
+- The model can name the right tier from memory. The value of the tool is that you can check the exact text it relies on, so read the cited provisions rather than trusting the label alone.
+- Our test sets are small (20 development cases, 12 held-out cases), so the accuracy numbers are not a guarantee for every kind of product.
