@@ -25,3 +25,27 @@ Start the app (see the Quick start in the README) and open http://127.0.0.1:5000
 **Share it.** "Export assessment" prints a one-page memo you can save as PDF, and "Copy as text" copies the same content to the clipboard. Both are marked as a first-pass, AI-generated triage and not legal advice.
 
 ![The clarifying question](screenshots/question.png)
+## 2. What each part of the answer means
+
+**Tier.** Where the feature falls under the Act:
+
+| Tier | What it means | Typical provision |
+|------|---------------|-------------------|
+| prohibited | a banned practice, cannot be placed on the EU market | Art 5(1) |
+| high-risk | allowed, but with strict obligations before launch | Art 6(2) + Annex III |
+| limited-risk | transparency duties, e.g. telling users they talk to an AI | Art 50 |
+| minimal-risk | no specific obligations | Art 6(3), Art 4 |
+| out-of-scope | the Act does not apply | Art 2 |
+| needs-info | not enough information, the tool asks one question first | none |
+
+**Confidence and rationale.** A short explanation of why the tool chose this tier, with a confidence level (low, medium or high). Next to it there's a note on what a simple keyword baseline would have said. This shows where reading the description properly makes a difference.
+
+**What in your description led to this.** The facts from your text that the decision rests on. Facts that came from your answer to the clarifying question are marked, so you can see what your answer changed.
+
+**What you still need to confirm.** Points the description doesn't settle and that could change the result. Each has a shortcut to answer it and reassess.
+
+**The law behind it.** Every provision the tool cites, quoted word for word from the Regulation. Click one to open the full article with the cited point highlighted. The code checks every citation against the real text of the Act, so the tool can't cite an article that doesn't exist.
+
+**Your next steps.** The obligations that follow from the tier, as a checklist. Each one is linked to the provision that imposes it.
+
+![The law behind the verdict and the next steps](screenshots/law-and-steps.png)
