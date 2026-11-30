@@ -84,3 +84,48 @@ for route in ("/classify", "/api/assess"):
         print(route, payload, response.status_code)
         # Observed: 500 for all six requests; expected: 400.
 ```
+
+## Test 10 — missing-model and retrieval-unavailable behavior
+
+**Purpose:** verify that an unconfigured installation reports its status and refuses assessment without fabricating a verdict.
+
+**Method:** wait for startup to settle, GET `/api/status`, then POST a valid CV-ranking description to both assessment routes in the unchanged missing-key environment.
+
+| Check | Expected | Observed |
+| --- | --- | --- |
+| Status endpoint | 200 | 200 |
+| Key configured | false | false |
+| Retrieval ready | false | false |
+| Loading settled | true | `loading:false` |
+| Retrieval diagnostic | Explicit failure | `ModuleNotFoundError: No module named chromadb` (module name quoted in actual Python error) |
+| Agent diagnostic | Nonempty error | Nonempty error; agent dependency unavailable |
+| Valid request to `/classify` | 503; no tier | 503; no tier |
+| Valid request to `/api/assess` | 503; no tier | 503; no tier |
+| Both error bodies | Missing-key remediation | `{"error":"Set ANTHROPIC_API_KEY in .env or the shell, then restart the app."}` |
+
+**Outcome: PASS for the unavailable-configuration scenario, 12/12 assertions.** This confirms an explicit refusal and no invented assessment. It does not validate the configured application, the missing-index-only case with a valid key, network failures, API timeouts or browser error presentation. Setting a key alone would not repair the missing dependencies and index in this installation.
+
+**Reproduce in an environment with no Anthropic key and missing optional agent/retrieval packages:**
+
+```python
+import app
+app._ready.wait(10)
+c = app.app.test_client()
+r = c.get("/api/status")
+s = r.get_json()
+assert r.status_code == 200
+assert s["key"] is False and s["ready"] is False
+assert s["loading"] is False
+assert "chromadb" in s["index_error"] and s["agent_error"]
+for route in ("/classify", "/api/assess"):
+    r = c.post(route, json={"description": "A tool that screens and ranks job applicants CVs."})
+    assert r.status_code == 503
+    assert r.get_json() == {"error": "Set ANTHROPIC_API_KEY in .env or the shell, then restart the app."}
+    assert "tier" not in r.get_json()
+```
+
+## Coverage and follow-up
+
+Three functional scenarios were executed, with **53 assertions: 47 passed and six failed**. The six failures are the wrong-type input variants in Test 9. This is a diagnostic check count, not an accuracy estimate or 53 independent user scenarios. No new legal-classification score is claimed.
+
+Next: correct the input-type validation, rerun its reproducer, then use a fully configured app for live classification, the clarification loop, citation relevance, generated obligation scope and browser workflow checks.
