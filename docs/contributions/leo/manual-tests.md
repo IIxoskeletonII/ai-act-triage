@@ -47,3 +47,40 @@ r = c.get("/api/provision", query_string={"id": "Art 999(1)"})
 assert r.status_code == 404
 assert r.get_json() == {"error": "No provision with that id."}
 ```
+
+## Test 9 — assessment input validation
+
+**Purpose:** check that invalid descriptions and clarification answers are rejected before a model call, including direct API requests that bypass browser controls.
+
+**Method:** send the following payloads to both `/classify` and `/api/assess`, recording status and, for the first six rows, the exact JSON error message. Results below are per route.
+
+| Input | Expected status | Observed status | Observed message |
+| --- | --- | --- | --- |
+| Empty description | 400 | 400 | Describe the feature first. |
+| Whitespace-only description | 400 | 400 | Describe the feature first. |
+| 4,001-character description | 400 | 400 | Keep the description under 4000 characters. |
+| 2,001-character clarification | 400 | 400 | Keep the answer under 2000 characters. |
+| 4,000-character description | Accepted by validation; 503 without key | 503 | Set ANTHROPIC_API_KEY in .env or the shell, then restart the app. |
+| 2,000-character clarification | Accepted by validation; 503 without key | 503 | Same missing-key message |
+| Nonempty JSON array: `["not an object"]` | 400 | **500** | HTML server error |
+| Numeric description: `{"description":123}` | 400 | **500** | HTML server error |
+| Numeric clarification: `{"description":"A chatbot.","clarification":123}` | 400 | **500** | HTML server error |
+
+**Outcome: FAIL, 24/30 assertions passed.** Six failures are the three wrong-type cases on each route. Empty and excessive-length strings are handled correctly, and the exact character limits reach the missing-key check. This does not demonstrate successful classification at those limits.
+
+**Defect:** `_read_input` assumes an object with string-valued fields. A list raises `AttributeError` at `.get`; a nonzero integer field raises `AttributeError` at `.strip`. Both assessment routes therefore return 500 instead of a controlled client error. This is an API robustness finding; occurrence through the normal browser form was not tested.
+
+**Suggested follow-up:** validate the JSON container and field types before calling `.get` or `.strip`; return a consistent JSON error with HTTP 400. This finding is documented here; production code has not been changed.
+
+**Minimal reproducer (run once for each payload):**
+
+```python
+import app
+c = app.app.test_client()
+for route in ("/classify", "/api/assess"):
+    for payload in (["not an object"], {"description": 123},
+                    {"description": "A chatbot.", "clarification": 123}):
+        response = c.post(route, json=payload)
+        print(route, payload, response.status_code)
+        # Observed: 500 for all six requests; expected: 400.
+```
