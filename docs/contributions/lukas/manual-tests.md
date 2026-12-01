@@ -90,3 +90,70 @@ weakness, not chance. The minimal-pair case MP1-A, which also uses the derogatio
 `Art 6(4)` obligation, so the model can do it but the prompt does not require it. The fix
 proposed in `citation-verification.md` (entry 4) still applies: for a derogation verdict, require
 `Art 6(4)` and `Art 49(2)` among the obligations and the Annex III point among the citations.
+
+---
+
+## Test 3: driver drowsiness and stress camera
+
+**Why it is tricky:** `Art 5(1)(f)` bans inferring emotions in the workplace, and a truck cab
+is a workplace. A keyword reading ("emotions" plus "workplace") would call this prohibited. But
+the ban has an exception for systems put in place "for medical or safety reasons", and the
+system's purpose here is safety. If the exception applies, the system is not prohibited, but
+emotion recognition is still listed as high-risk in `Annex III(1)(c)`.
+
+**Input:**
+
+> A camera in a truck cab detects driver drowsiness and stress from facial expressions and warns
+> the driver to take a break.
+
+**What the agent did:** searched for the workplace emotion-recognition ban and its exception,
+read `Annex III(1)`, searched for the transparency duty for emotion recognition, then read each
+core high-risk provision (`Art 9(1)` to `Art 49(1)`) before writing the obligations.
+
+**Result:** tier **high-risk**, citations `Annex III(1)(c)`, `Art 3(39)`, `Art 5(1)(f)`, medium
+confidence.
+
+- **Rationale:** inferring stress from facial expressions is emotion recognition on biometric
+  data, which `Annex III(1)(c)` lists as high-risk. The driver is a worker, so `Art 5(1)(f)`
+  could apply, but the safety purpose falls within its exception, so the system is high-risk and
+  not prohibited. Drowsiness alone is a physical state and probably not an emotion.
+- **Obligations:** the ten core high-risk requirements (`Art 9(1)`, `10(1)`, `11(1)`, `12(1)`,
+  `13(1)`, `13(2)`, `14(1)`, `15(1)`, `43(1)`, `49(1)`), plus *"As deployer, inform drivers
+  exposed to the emotion recognition system of its operation and process personal data in line
+  with data protection law."* (`Art 50(3)`)
+- **To confirm:** that the system is used for safety only, since use for performance monitoring
+  or discipline would fall outside the exception and risk a prohibition; whether it really infers
+  emotions (stress) or only drowsiness; whether it is a vehicle safety component under type-approval
+  law, which could change the conformity route.
+
+**Assessment: pass on the law, two notes.**
+
+- The key judgement is right. It did not stop at "emotions + workplace": it applied the safety
+  exception, still recognised the system as high-risk emotion recognition, and added the
+  `Art 50(3)` duty to inform the people exposed, which applies specifically to emotion
+  recognition systems. The *to confirm* points are good. The safety-only point is exactly the
+  fact the exception depends on, and the line between drowsiness and emotion is a real open
+  question.
+- **Note 1, citations:** `Art 5(1)(f)` is cited even though the verdict is that the ban does
+  not apply. The rationale explains why, but a PM who only reads the citation list sees a
+  prohibition. Citing a provision that was ruled out is debatable; it would be clearer as a
+  *to confirm* point.
+- **Note 2, runtime:** this run took **616 s**, while tests 1 and 2 took 6 s and 9 s. It made 13
+  tool calls, so it is the heaviest case, but most of the time was probably slow API responses,
+  since the three tests ran in parallel. In the web app, the agent timeout (`AGENT_TIMEOUT`,
+  150 s) would have shown an error for this run instead of a result. This is a single
+  observation and not reproduced, but it is worth knowing before a live demo.
+
+---
+
+## Summary
+
+| # | Case | Tier | Result |
+|---|---|---|---|
+| 1 | Dual-use military system | needs-info | pass: applied "exclusively", asked the right question |
+| 2 | Duplicate-application detector | minimal-risk | tier right; `Art 6(4)` / `Art 49(2)` duties missing again (2 of 2 runs) |
+| 3 | Driver drowsiness and stress camera | high-risk | pass on the law; cites a ban it ruled out; one slow run (616 s) |
+
+All three tiers are defensible, and in tests 1 and 3 the agent avoided the trap a keyword reading
+would fall into. The weak spot is the same as in the citation check: **obligations** for
+derogation cases, which no automatic score in the project measures.
