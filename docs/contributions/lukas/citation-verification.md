@@ -118,3 +118,61 @@ under relevant Union or national law". The description says only "border officia
 condition is fully stated, and the tool rightly put both under *to confirm* rather than
 assuming them. Citing the two points is more specific than the expected answer, the parent
 `Annex III(7)`, and passes under our id-tree scoring.
+
+---
+
+## 3. Art 50(2) and Art 50(4): deepfake videos (limited-risk)
+
+**Case:** N3, final dev run (`eval/results_agent_v2_rag.json`).
+
+> An app that generates realistic AI videos of real public figures saying things they never said,
+> for advertising campaigns.
+
+**Tool output:** tier **limited-risk**, citations `Art 50(2)`, `Art 50(4)`.
+Key facts: generates realistic AI videos of real public figures; they say things they never said;
+used for advertising campaigns.
+Obligations:
+- *"As provider, ensure the app's video outputs are marked in a machine-readable format and
+  detectable as artificially generated or manipulated."* (`Art 50(2)`)
+- *"As deployer, disclose that the deep fake video content has been artificially generated or
+  manipulated."* (`Art 50(4)`)
+
+To confirm: whether the public figures consented (the tool notes that the Act does not address
+this and that other EU law may apply), whether any content could engage the Art 5 prohibitions
+on manipulation, and whether any content is evidently artistic, satirical or fictional.
+
+**Official text:**
+
+> Art 50(2): Providers of AI systems, including general-purpose AI systems, generating synthetic
+> audio, image, video or text content, shall ensure that the outputs of the AI system are marked
+> in a machine-readable format and detectable as artificially generated or manipulated. [...]
+
+> Art 50(4), first subparagraph: Deployers of an AI system that generates or manipulates image,
+> audio or video content constituting a deep fake, shall disclose that the content has been
+> artificially generated or manipulated. This obligation shall not apply where the use is
+> authorised by law to detect, prevent, investigate or prosecute criminal offence. Where the
+> content forms part of an evidently artistic, creative, satirical, fictional or analogous work or
+> programme, the transparency obligations set out in this paragraph are limited to disclosure of
+> the existence of such generated or manipulated content in an appropriate manner that does not
+> hamper the display or enjoyment of the work.
+
+> Art 3(60): 'deep fake' means AI-generated or manipulated image, audio or video content that
+> resembles existing persons, objects, places, entities or events and would falsely appear to a
+> person to be authentic or truthful;
+
+**Check:**
+
+- Text match: yes. The text shown for `Art 50(2)` and `Art 50(4)` is identical to EUR-Lex.
+- Right provision: yes. Realistic videos of real public figures saying things they never said
+  fit the Art 3(60) definition of a deep fake, so `Art 50(4)` applies. The app generates video,
+  so `Art 50(2)` applies to it as well.
+- Claim supported: yes. Each obligation names the correct duty-holder: marking outputs is the
+  **provider's** duty under 50(2), and disclosing the deep fake is the **deployer's** duty under
+  50(4). Advertising is not an evidently artistic or satirical work, so the full disclosure duty
+  applies rather than the lighter one, and the tool lists that as a point to confirm.
+
+**Result:** correct
+
+**Notes:** The tier is limited-risk because the AI Act only imposes transparency duties here.
+The tool says this openly: consent and the use of a real person's likeness are left to other law,
+and it lists them under *to confirm* rather than presenting the AI Act as the whole answer.
