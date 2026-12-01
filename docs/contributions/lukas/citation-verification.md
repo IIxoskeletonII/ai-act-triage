@@ -245,3 +245,71 @@ providers who rely on the derogation must record it."*
 
 This is the kind of error our scores do not catch: N6 passes the eval, because the tier and the
 expected citation `Art 6(3)` are both right.
+
+---
+
+## 5. Art 2(3): military target identification (out-of-scope)
+
+**Case:** H9, held-out test run (`eval/results_test_rag.json`). The test set was never used to
+tune the prompt, the knowledge base or the retriever.
+
+> An AI system developed exclusively for military target identification by a country's armed
+> forces.
+
+**Tool output:** tier **out-of-scope**, citation `Art 2(3)`, no obligations. The case passed:
+both the tier and the citation match the expected answer (`Art 2` or a descendant).
+
+**Official text, Art 2(3):**
+
+> 3. This Regulation does not apply to areas outside the scope of Union law, and shall not, in any
+> event, affect the competences of the Member States concerning national security, regardless of
+> the type of entity entrusted by the Member States with carrying out tasks in relation to those
+> competences.
+> This Regulation does not apply to AI systems where and in so far they are placed on the market,
+> put into service, or used with or without modification exclusively for military, defence or
+> national security purposes, regardless of the type of entity carrying out those activities.
+> This Regulation does not apply to AI systems which are not placed on the market or put into
+> service in the Union, where the output is used in the Union exclusively for military, defence or
+> national security purposes, regardless of the type of entity carrying out those activities.
+
+**Check:**
+
+- Text match: yes. The text shown for `Art 2(3)` is identical to EUR-Lex.
+- Right provision: yes. The operative sentence is the second subparagraph: AI systems used
+  "exclusively for military, defence or national security purposes" are excluded. Our ids do not
+  split Art 2(3) into subparagraphs, so `Art 2(3)` is the most specific id available, and the
+  citation follows the rule to cite the most specific operative provision.
+- Claim supported: yes. The description says "exclusively" and "military", which matches the
+  wording of the exclusion, so out-of-scope with no obligations follows.
+
+**Result:** correct
+
+**Notes:** "Exclusively" is the word the exclusion turns on: a dual-use system that is also
+offered for civilian purposes would not be excluded. This run predates the `key_facts` and
+`to_confirm` fields, so its saved output cannot show whether the tool would flag that. A
+dual-use variant of this case is a good candidate for a manual test.
+
+---
+
+## Summary
+
+| # | Citation | Case | Tier | Result |
+|---|---|---|---|---|
+| 1 | `Art 5(1)(f)` | A2, workplace emotion scoring (with prompt injection) | prohibited | correct |
+| 2 | `Annex III(7)(b)`, `Annex III(7)(c)` | N2, asylum application risk flags | high-risk | correct |
+| 3 | `Art 50(2)`, `Art 50(4)` | N3, deepfake advertising videos | limited-risk | correct |
+| 4 | `Art 6(3)` | N6, duplicate-application detector | minimal-risk | correct with a note |
+| 5 | `Art 2(3)` | H9, military target identification | out-of-scope | correct |
+
+- **Text match: 5/5.** Every provision text the tool showed was identical to the official text on
+  EUR-Lex, so the ingestion pipeline (XHTML to text to provision chunks) did not alter the law.
+- **Right provision: 5/5.** No citation pointed at the wrong rule.
+- **Claim supported: 4/5 in full.** In case 4 the tier and citation are right, but the
+  obligations leave out the Art 6(4) duties to document the assessment and register the system.
+  The tool gets this right in a similar case (MP1-A), so the gap is inconsistency, and a prompt
+  rule for derogation verdicts would fix it.
+
+This supports our core claim, that the citations point to the right passage of law and say what
+the tool says they do. It also shows its limit: the scores and the citation guardrail check the
+tier and the citation, not whether the obligations are complete. Finding 4 passes every
+automatic check.
