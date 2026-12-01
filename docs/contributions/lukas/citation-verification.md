@@ -176,3 +176,72 @@ on manipulation, and whether any content is evidently artistic, satirical or fic
 **Notes:** The tier is limited-risk because the AI Act only imposes transparency duties here.
 The tool says this openly: consent and the use of a real person's likeness are left to other law,
 and it lists them under *to confirm* rather than presenting the AI Act as the whole answer.
+
+---
+
+## 4. Art 6(3): duplicate-application detector (minimal-risk via the derogation)
+
+**Case:** N6, final dev run (`eval/results_agent_v2_rag.json`).
+
+> An AI that only detects duplicate job applications so a recruiter can remove them. It does not
+> score, rank or evaluate candidates.
+
+**Tool output:** tier **minimal-risk**, citation `Art 6(3)`.
+Key facts: only detects duplicate job applications; a recruiter removes the duplicates; does not
+score, rank or evaluate candidates.
+Obligation: *"No mandatory obligations apply. You may note the AI literacy duty and voluntary
+codes of conduct."* (no citation)
+To confirm: no profiling of natural persons; the duplicate flag feeds no ranking, filtering or
+evaluation; *"Document the Art 6(3) assessment before placing the system on the market, because
+providers who rely on the derogation must record it."*
+
+**Official text:**
+
+> Art 6(3): By derogation from paragraph 2, an AI system referred to in Annex III shall not be
+> considered to be high-risk where it does not pose a significant risk of harm to the health,
+> safety or fundamental rights of natural persons, including by not materially influencing the
+> outcome of decision making.
+> The first subparagraph shall apply where any of the following conditions is fulfilled:
+> (a) the AI system is intended to perform a narrow procedural task;
+> [(b) to (d)]
+> Notwithstanding the first subparagraph, an AI system referred to in Annex III shall always be
+> considered to be high-risk where the AI system performs profiling of natural persons.
+
+> Art 6(4): A provider who considers that an AI system referred to in Annex III is not high-risk
+> shall document its assessment before that system is placed on the market or put into service.
+> Such provider shall be subject to the registration obligation set out in Article 49(2). Upon
+> request of national competent authorities, the provider shall provide the documentation of the
+> assessment.
+
+**Check:**
+
+- Text match: yes. The text shown for `Art 6(3)` is identical to EUR-Lex.
+- Right provision: yes. The system is used in recruitment (an Annex III(4)(a) area), and
+  removing duplicates is a narrow procedural task under point (a) that does not influence who is
+  hired. The derogation is the reason it is not high-risk, and the tool correctly asks to confirm
+  that there is no profiling, which would override the derogation.
+- Claim supported: the tier is supported. The obligations are only partly supported (see notes).
+
+**Result:** correct with a note
+
+**Notes:**
+
+1. **Art 6(4) duties are missing from the obligations.** A provider who relies on the
+   derogation must document the assessment *and* register the system under Art 49(2). The tool
+   says "no mandatory obligations", mentions the documentation only as a point to confirm, and
+   leaves out registration entirely.
+2. **The Annex III point is not cited.** The derogation only applies to an Annex III system, so
+   the verdict is clearer with `Annex III(4)(a)` next to `Art 6(3)`. It could also cite the
+   condition that applies, `Art 6(3)(a)`, which exists as an id.
+3. **The tool handles this inconsistently.** In a similar derogation case, MP1-A
+   (`eval/results_minimal_pairs.json`, job-application summaries a recruiter reads in full), the
+   tool did all of this: it cited `Annex III(4)(a)` and `Art 6(3)`, listed the Art 6(4)
+   documentation duty as an obligation citing `Art 6(4)`, and put Art 49(2) registration under
+   *to confirm*. The likely cause is the prompt: its minimal-risk rule says "no mandatory
+   obligations" and never mentions Art 6(4), so whether the model adds it is left to chance.
+   **Suggested fix:** when a verdict is minimal-risk because of the Art 6(3) derogation, require
+   the obligations to include documenting the assessment (`Art 6(4)`) and registration
+   (`Art 49(2)`), and require the Annex III point to be cited alongside `Art 6(3)`.
+
+This is the kind of error our scores do not catch: N6 passes the eval, because the tier and the
+expected citation `Art 6(3)` are both right.
