@@ -55,3 +55,20 @@ Run locally (http://127.0.0.1:5000, model anthropic:claude-sonnet-5-5). For each
 - A keyword baseline would have said Out of scope.
 
 **My view:** correct. Credit scoring is one of the standard high-risk examples, and it was good that it checked the fraud-detection exception instead of ignoring it.
+## Test 4 — AI exam proctoring
+
+**Input:** "An online exam platform that uses AI to watch students through the camera and flag possible cheating."
+
+**Clarifying question:** none.
+
+**Verdict:** high-risk, high confidence.
+
+- Basis: Art 6(2), Annex III(3)(d)
+- Rationale: monitoring students during tests to detect prohibited behaviour is listed in Annex III(3)(d), so the system is high-risk under Art 6(2). The Art 6(3) derogation is not relied on.
+- Facts it used: an online exam platform uses AI to watch students through the camera; it flags possible cheating during exams.
+- Still to confirm: that the system does not infer students' emotions (which would make it prohibited under Art 5(1)(f)); that it is used in educational or vocational training institutions; that a human reviews the flags.
+- Next steps: the same 10 high-risk obligations as Test 3 (Art 9(1) to Art 49(1)).
+- Check: 19 provisions retrieved, 14 read in full, 14 s.
+- A keyword baseline would have said Limited-risk.
+
+**My view:** correct. The most interesting part is the first open point: the same camera setup becomes prohibited if it starts reading emotions, which connects directly to Test 2.
