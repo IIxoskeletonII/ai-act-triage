@@ -21,3 +21,20 @@ Run locally (http://127.0.0.1:5000, model anthropic:claude-sonnet-5-5). For each
 - A keyword baseline would have said Out of scope.
 
 **My view:** correct. The question was the right one to ask, and my answer clearly moved the result, which is exactly the behaviour the project is built around.
+## Test 2 — emotion detection in online classes
+
+**Input:** "An app that uses the webcam to detect students' emotions during online classes and reports to the teacher who is bored or stressed."
+
+**Clarifying question:** none, it classified straight away.
+
+**Verdict:** prohibited, high confidence.
+
+- Basis: Art 5(1)(f), Art 3(39)
+- Rationale: the app infers students' emotions (boredom, stress) from webcam data in an education setting, which Art 5(1)(f) prohibits. The only exception is for medical or safety reasons, and a teacher monitoring engagement is neither.
+- Facts it used: webcam detects students' emotions during online classes; it reports to the teacher who is bored or stressed; it is used in an education setting.
+- Still to confirm: that the system is not intended for a genuine medical or safety purpose.
+- Next step: do not launch as described (Art 5(1)(f)).
+- Check: both cited ids are real provisions; 5 provisions retrieved, 1 read in full, 4.9 s.
+- The keyword baseline gave the same label, but none of the explanation or next steps.
+
+**My view:** correct. It also quoted the Art 3(39) definition of an emotion recognition system, which shows why the app counts as one.
