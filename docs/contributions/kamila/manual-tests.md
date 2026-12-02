@@ -38,3 +38,20 @@ Run locally (http://127.0.0.1:5000, model anthropic:claude-sonnet-5-5). For each
 - The keyword baseline gave the same label, but none of the explanation or next steps.
 
 **My view:** correct. It also quoted the Art 3(39) definition of an emotion recognition system, which shows why the app counts as one.
+## Test 3 — AI loan approval at a bank
+
+**Input:** "A bank uses AI to decide whether to approve personal loans based on applicants' financial history."
+
+**Clarifying question:** none.
+
+**Verdict:** high-risk, high confidence.
+
+- Basis: Annex III(5)(b), Art 6(2)
+- Rationale: evaluating the creditworthiness of natural persons is listed in Annex III point 5(b), so the system is high-risk. The exception in that point is for fraud detection, and it does not apply because the purpose here is loan approval.
+- Facts it used: the bank uses AI to decide whether to approve personal loans; the decision is based on applicants' financial history; applicants are natural persons.
+- Still to confirm: that it assesses creditworthiness and is not only for fraud detection; whether the bank built the system (provider) or bought it (deployer); whether a different conformity route applies under financial-services rules.
+- Next steps: 10 obligations, from a risk management system (Art 9(1)) to EU database registration (Art 49(1)), including data quality, technical documentation, logging, transparency, human oversight, accuracy and conformity assessment.
+- Check: 16 provisions retrieved, 12 read in full, 11 s.
+- A keyword baseline would have said Out of scope.
+
+**My view:** correct. Credit scoring is one of the standard high-risk examples, and it was good that it checked the fraud-detection exception instead of ignoring it.
