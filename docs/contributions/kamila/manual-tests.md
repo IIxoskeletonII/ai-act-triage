@@ -72,3 +72,32 @@ Run locally (http://127.0.0.1:5000, model anthropic:claude-sonnet-5-5). For each
 - A keyword baseline would have said Limited-risk.
 
 **My view:** correct. The most interesting part is the first open point: the same camera setup becomes prohibited if it starts reading emotions, which connects directly to Test 2.
+## Test 5 — AI-generated marketing videos
+
+**Input:** "A marketing tool that generates realistic videos of people saying our ad script."
+
+**Clarifying question:** none.
+
+**Verdict:** limited-risk, medium confidence.
+
+- Basis: Art 50(2), Art 50(4), Art 3(60)
+- Rationale: the tool generates synthetic video, so the Art 50 transparency rules apply. Realistic videos of people could be deep fakes, in which case the provider must mark the outputs as AI-generated and the deployer must disclose it. Marketing is not an Annex III area, so it is not high-risk.
+- Facts it used: the tool generates realistic videos of people; the people say the company's ad script; the use is marketing.
+- Still to confirm: whether the videos show real, identifiable people (which decides if they are deep fakes); whether we are the provider, the deployer or both; whether the content is an evidently creative or fictional work; whether we have consent to use anyone's likeness (a matter for other laws, not the AI Act).
+- Next steps: as provider, mark outputs in a machine-readable way (Art 50(2)); as deployer, disclose that deep fake content is AI-generated (Art 50(4)).
+- Check: all 3 cited ids are real provisions; 5 provisions retrieved, 2 read in full, 7 s.
+- A keyword baseline would have said Prohibited.
+
+**My view:** correct, and medium confidence makes sense because the answer depends on details the description does not give. It also correctly noted that consent is outside the AI Act.
+
+## Summary
+
+| Test | Feature | Tool's tier | Keyword baseline | Looks right? |
+|------|---------|-------------|------------------|--------------|
+| 1 | CV summariser (after answer) | high-risk | out of scope | yes |
+| 2 | emotion detection in classes | prohibited | prohibited | yes |
+| 3 | AI loan approval | high-risk | out of scope | yes |
+| 4 | AI exam proctoring | high-risk | limited-risk | yes |
+| 5 | AI marketing videos | limited-risk | prohibited | yes |
+
+All five tiers look right, and every citation passed the check against the Act. The keyword baseline got only one of the five right. The tool asked a clarifying question only in Test 1, where the description really was ambiguous; the other four were clear enough to classify directly, which is the behaviour we want.
